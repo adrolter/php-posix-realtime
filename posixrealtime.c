@@ -105,7 +105,7 @@ static zval * timespec_to_zval(struct timespec const * ts_p)
     TSRMLS_FETCH();
 #    endif
 #endif
-    
+
     long nsec = ts_p->tv_nsec;
     zval * obj_p;
 
@@ -259,7 +259,16 @@ PHP_FUNCTION(posix_clock_gettime)
     struct timespec clock_val;
 
     if (ZEND_NUM_ARGS() > 3) {
+#if PHP_MAJOR_VERSION >= 7
+        zend_wrong_param_count();
+#if PHP_VERSION_ID >= 80600
+        RETURN_THROWS();
+#else
+        return;
+#endif
+#else
         WRONG_PARAM_COUNT;
+#endif
     }
 
     if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "|lll", &clock_id, &return_type, &floor_to_ns) != SUCCESS) {
@@ -355,7 +364,16 @@ PHP_FUNCTION(posix_clock_getres)
     struct timespec clock_res;
 
     if (ZEND_NUM_ARGS() > 1) {
+#if PHP_MAJOR_VERSION >= 7
+        zend_wrong_param_count();
+#if PHP_VERSION_ID >= 80600
+        RETURN_THROWS();
+#else
+        return;
+#endif
+#else
         WRONG_PARAM_COUNT;
+#endif
     }
 
     if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "|l", &clock_id) != SUCCESS) {
@@ -383,7 +401,16 @@ PHP_FUNCTION(posix_is_clock_supported)
     long clock_id;
 
     if (ZEND_NUM_ARGS() > 1) {
+#if PHP_MAJOR_VERSION >= 7
+        zend_wrong_param_count();
+#if PHP_VERSION_ID >= 80600
+        RETURN_THROWS();
+#else
+        return;
+#endif
+#else
         WRONG_PARAM_COUNT;
+#endif
     }
 
     if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "|l", &clock_id) != SUCCESS) {
